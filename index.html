@@ -1,0 +1,379 @@
+```html
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para Evelyn</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: #0f172a;
+        color: white;
+
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+
+        min-height: 100vh;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        padding: 40px 20px;
+      }
+
+      /* efecto sirena */
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        opacity: 0.12;
+        animation: sirena 6s infinite;
+      }
+
+      body::before {
+        background: radial-gradient(
+          circle at 20% 20%,
+          #3b82f6,
+          transparent 40%
+        );
+      }
+
+      body::after {
+        background: radial-gradient(
+          circle at 80% 20%,
+          #ef4444,
+          transparent 40%
+        );
+        animation-delay: 3s;
+      }
+
+      @keyframes sirena {
+        0% {
+          opacity: 0.05;
+        }
+        50% {
+          opacity: 0.18;
+        }
+        100% {
+          opacity: 0.05;
+        }
+      }
+
+      /* flores */
+
+      .flor {
+        position: absolute;
+        top: -40px;
+        font-size: 20px;
+        animation: caer linear infinite;
+        opacity: 0.7;
+      }
+
+      @keyframes caer {
+        0% {
+          transform: translateY(-50px);
+        }
+        100% {
+          transform: translateY(110vh);
+        }
+      }
+
+      /* corazones */
+
+      .corazon {
+        position: absolute;
+        font-size: 14px;
+        opacity: 0.4;
+        animation: flotar 8s linear infinite;
+      }
+
+      @keyframes flotar {
+        0% {
+          transform: translateY(100vh);
+          opacity: 0;
+        }
+        50% {
+          opacity: 0.6;
+        }
+        100% {
+          transform: translateY(-10vh);
+          opacity: 0;
+        }
+      }
+
+      /* contenedor */
+
+      .contenedor {
+        text-align: center;
+        padding: 20px;
+        z-index: 10;
+
+        width: 100%;
+        max-width: 450px;
+        margin: auto;
+      }
+
+      /* botón abrir carta */
+
+      .sobre {
+        background: #1e293b;
+        padding: 18px 28px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 20px;
+        transition: 0.3s;
+        border: 1px solid #334155;
+      }
+
+      .sobre:hover {
+        transform: scale(1.05);
+        background: #334155;
+      }
+
+      /* carta */
+
+      .carta {
+        display: none;
+        background: #1e293b;
+        margin-top: 20px;
+        padding: 25px;
+
+        width: 100%;
+        max-width: 420px;
+
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        border: 1px solid #334155;
+      }
+
+      /* foto */
+
+      .foto {
+        width: 120px;
+        max-width: 100%;
+        height: auto;
+
+        border-radius: 50%;
+        margin-bottom: 10px;
+        border: 3px solid #f472b6;
+      }
+
+      /* títulos */
+
+      h2 {
+        color: #f472b6;
+        margin: 10px 0;
+      }
+
+      /* mensaje */
+
+      #mensaje {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-top: 10px;
+        color: #e2e8f0;
+        white-space: pre-line;
+      }
+
+      /* firma */
+
+      .firma {
+        margin-top: 20px;
+        font-weight: bold;
+        color: #f472b6;
+      }
+
+      /* posdata */
+
+      .posdata {
+        font-size: 13px;
+        margin-top: 10px;
+        color: #cbd5f5;
+      }
+
+      /* botón audio */
+
+      .botonAudio {
+        margin-top: 15px;
+        background: #334155;
+        border: none;
+        padding: 12px 18px;
+        border-radius: 8px;
+        color: white;
+        cursor: pointer;
+
+        width: 100%;
+        max-width: 220px;
+      }
+
+      .botonAudio:hover {
+        background: #475569;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 480px) {
+        body {
+          align-items: flex-start;
+        }
+
+        .sobre {
+          font-size: 18px;
+          padding: 16px 20px;
+        }
+
+        h2 {
+          font-size: 20px;
+        }
+
+        #mensaje {
+          font-size: 14px;
+        }
+
+        .foto {
+          width: 90px;
+        }
+
+        .posdata {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="contenedor">
+      <div class="sobre" onclick="abrirCarta()">
+        💌 Evelyn, tienes una carta
+      </div>
+
+      <div class="carta" id="carta">
+        <img src="eve.jpeg" class="foto" />
+
+        <h2>Feliz Día de la Mujer</h2>
+
+        <p id="mensaje"></p>
+
+        <button class="botonAudio" onclick="toggleAudio()">
+          🔊 Pausar sonido
+        </button>
+
+        <div class="firma">
+          Con cariño,<br />
+          El David ❤️
+        </div>
+
+        <div class="posdata">
+          Disfruta la canción que elegí para ti, es una de mis favoritas y
+          espero que también te guste.
+        </div>
+      </div>
+    </div>
+
+    <audio id="sirena" loop>
+      <source src="mivida.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      /* flores */
+
+      for (let i = 0; i < 20; i++) {
+        let flor = document.createElement("div");
+
+        flor.className = "flor";
+        flor.innerHTML = "🌸";
+
+        flor.style.left = Math.random() * 100 + "vw";
+        flor.style.animationDuration = 6 + Math.random() * 6 + "s";
+
+        document.body.appendChild(flor);
+      }
+
+      /* corazones */
+
+      for (let i = 0; i < 15; i++) {
+        let corazon = document.createElement("div");
+
+        corazon.className = "corazon";
+        corazon.innerHTML = "❤";
+
+        corazon.style.left = Math.random() * 100 + "vw";
+        corazon.style.animationDuration = 6 + Math.random() * 5 + "s";
+
+        document.body.appendChild(corazon);
+      }
+
+      /* mensaje */
+
+      const texto = `Hoy quería darte un pequeño detalle.
+
+Tal vez ya no hablamos como antes,
+pero eso no cambia el respeto
+y la admiración que siento por ti.
+
+Eres una mujer fuerte,
+valiente y con una sonrisa muy bonita.
+
+Tu trabajo como policía demuestra
+lo valiente que eres cuidando a los demás.
+
+Solo quería recordarte que mereces
+cosas lindas en la vida.
+
+Feliz Día de la Mujer Evelyn. ❤️`;
+
+      let i = 0;
+
+      function abrirCarta() {
+        document.getElementById("carta").style.display = "block";
+
+        const audio = document.getElementById("sirena");
+
+        audio.volume = 0.2;
+        audio.play();
+
+        escribir();
+      }
+
+      function escribir() {
+        if (i < texto.length) {
+          document.getElementById("mensaje").innerHTML += texto.charAt(i);
+
+          i++;
+
+          setTimeout(escribir, 35);
+        }
+      }
+
+      /* botón pausar */
+
+      function toggleAudio() {
+        const audio = document.getElementById("sirena");
+        const boton = document.querySelector(".botonAudio");
+
+        if (audio.paused) {
+          audio.play();
+          boton.innerText = "🔊 Pausar sonido";
+        } else {
+          audio.pause();
+          boton.innerText = "🔈 Activar sonido";
+        }
+      }
+    </script>
+  </body>
+</html>
+```
